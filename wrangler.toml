@@ -1,0 +1,31 @@
+name = "site-analytics"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITE_URL = "https://paullintzen.github.io/"
+
+# Visit counters. Create with:
+#   npx wrangler kv namespace create STATS
+# then paste the id below.
+[[kv_namespaces]]
+binding = "STATS"
+id = "<your-stats-kv-namespace-id>"
+
+# Optional: dedupe repeat QR scans. Create with:
+#   npx wrangler kv namespace create SEEN
+# then paste the id below and uncomment.
+# [[kv_namespaces]]
+# binding = "SEEN"
+# id = "<your-seen-kv-namespace-id>"
+
+# Discord summaries:
+#   daily   - yesterday's visits, 14:00 UTC (7am Mountain); skipped if no visits
+#   monthly - last month's visits, 1st of the month at 15:00 UTC (8am Mountain)
+# The monthly expression must match MONTHLY_CRON in src/index.js.
+# Remove the daily entry if you only want the monthly report.
+[triggers]
+crons = ["0 14 * * *", "0 15 1 * *"]
+
+# Optional: serve on your own domain instead of *.workers.dev
+# routes = [{ pattern = "qr.example.com", custom_domain = true }]
